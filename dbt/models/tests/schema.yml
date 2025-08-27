@@ -1,0 +1,11 @@
+# dbt/models/tests/schema.yml
+version: 2
+models:
+  - name: fato_evento_acesso
+    columns:
+      - name: evento
+        tests:
+          - accepted_values:
+              values: ["IN","OUT","DENIED","FORCED","HELD_OPEN"]
+      - name: event_ts
+        tests: [not_null]

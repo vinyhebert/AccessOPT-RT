@@ -1,0 +1,9 @@
+
+{
+  "version": "v1",
+  "dashboards": [
+    {"name": "Operação diária", "ordered_cards": []},
+    {"name": "Scorecard semanal", "ordered_cards": []},
+    {"name": "Portas/áreas", "ordered_cards": []}
+  ]
+}

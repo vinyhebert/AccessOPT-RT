@@ -1,0 +1,11 @@
+{
+  "type":"record","name":"AccessEvent","namespace":"rt.access",
+  "fields":[
+    {"name":"event_ts","type":"long"},
+    {"name":"person_id","type":"string"},
+    {"name":"door_id","type":"string"},
+    {"name":"area_id","type":"string"},
+    {"name":"event_type","type":{"type":"enum","name":"Evt","symbols":["IN","OUT","DENIED","FORCED","HELD_OPEN"]}},
+    {"name":"reason_code","type":["null","string"],"default":null}
+  ]
+}

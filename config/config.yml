@@ -1,0 +1,14 @@
+site: "Reckitt-Demo"
+areas_criticas: ["EXPEDICAO","ENVASE A","CALDEIRAS"]
+hora_inicio_turnos:
+  EXPEDICAO: "06:00"
+  "ENVASE A": "14:00"
+  CALDEIRAS: "22:00"
+tolerancia_min: 10
+headcount_minimo_por_area:
+  EXPEDICAO: 18
+  "ENVASE A": 12
+  CALDEIRAS: 5
+expiracao_horas: 12
+alerta_pre_turno_min_antes: 30
+fuso: "America/Sao_Paulo"

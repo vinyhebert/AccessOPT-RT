@@ -1,0 +1,4 @@
+data,turno,area_id,empresa_id,headcount_minimo,janela_inicio,tolerancia_min
+2025-08-19,MANHA,EXPEDICAO,3P-LOG,18,06:00,10
+2025-08-19,TARDE,ENVASE A,3P-PROD,12,14:00,10
+2025-08-19,NOITE,CALDEIRAS,3P-UTIL,5,22:00,10

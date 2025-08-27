@@ -1,0 +1,18 @@
+
+{
+  "name": "onguard-access-events",
+  "config": {
+    "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
+    "database.hostname": "sqlserver",
+    "database.port": "1433",
+    "database.user": "onguard",
+    "database.password": "***",
+    "database.dbname": "OnGuard",
+    "database.server.name": "onguard",
+    "table.include.list": "dbo.AccessEvents",
+    "topic.prefix": "access",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "io.confluent.connect.avro.AvroConverter",
+    "value.converter.schema.registry.url": "http://schema-registry:8081"
+  }
+}

@@ -1,0 +1,64 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16
+    env_file: ../.env
+    ports: ["${POSTGRES_PORT:-5432}:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:RELEASE.2024-05-10T01-41-38Z
+    env_file: ../.env
+    command: server /data --console-address ":9001"
+    ports: ["9000:9000", "9001:9001"]
+    volumes:
+      - minio:/data
+
+  mc:
+    image: minio/mc:latest
+    depends_on: [minio]
+    env_file: ../.env
+    entrypoint: |
+      /bin/sh -c "
+      mc alias set local http://minio:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD;
+      mc mb -p local/$$MINIO_BUCKET || true;
+      tail -f /dev/null"
+
+  metabase:
+    image: metabase/metabase:latest
+    ports: ["3000:3000"]
+    depends_on: [postgres]
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: ${POSTGRES_DB}
+      MB_DB_PORT: 5432
+      MB_DB_USER: ${POSTGRES_USER}
+      MB_DB_PASS: ${POSTGRES_PASSWORD}
+      MB_DB_HOST: postgres
+
+  airflow:
+    image: apache/airflow:2.9.2
+    env_file: ../.env
+    depends_on: [postgres]
+    environment:
+      - PYTHONPATH=/opt/airflow
+    ports: ["8081:8080"]   # host:container
+    command: ["bash","-lc","airflow standalone"]
+    volumes:
+      - ../airflow/dags:/opt/airflow/dags
+      - ../airflow/include:/opt/airflow/include
+      - ../config:/opt/airflow/config
+      - ../etl:/opt/airflow/etl
+      - ../analytics:/opt/airflow/analytics
+      - artifacts:/opt/airflow/artifacts
+
+volumes:
+  pgdata:
+  minio:
+  artifacts:

@@ -1,0 +1,13 @@
+# dbt/profiles.yml
+accessops:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: {{ env_var('POSTGRES_USER', 'accessops') }}
+      password: {{ env_var('POSTGRES_PASSWORD', 'accessops') }}
+      dbname: {{ env_var('POSTGRES_DB', 'accessops') }}
+      schema: public
+      threads: 4
+      port: 5432

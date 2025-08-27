@@ -1,0 +1,9 @@
+# dbt/dbt_project.yml
+name: "accessops"
+version: "1.0"
+config-version: 2
+profile: "accessops"
+model-paths: ["models"]
+models:
+  accessops:
+    +materialized: table
